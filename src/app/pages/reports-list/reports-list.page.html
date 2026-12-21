@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>GeoReporte</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="syncQueue()" aria-label="Sincronizar reportes">
+        <ion-icon slot="icon-only" name="sync-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <app-network-banner></app-network-banner>
+
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar..."></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="search-section">
+    <ion-searchbar
+      placeholder="Buscar por título, categoría o calle..."
+      [debounce]="0"
+      (ionInput)="onSearchChange($event.detail.value)"
+      animated="true"
+    ></ion-searchbar>
+
+    <div class="filter-row">
+      @for (option of filterOptions; track option) {
+        <ion-chip
+          [color]="selectedStatus === option ? 'primary' : 'medium'"
+          [outline]="selectedStatus !== option"
+          (click)="selectStatus(option)"
+        >
+          <ion-label>{{ option }}</ion-label>
+        </ion-chip>
+      }
+    </div>
+  </div>
+
+  @if (loading) {
+    <ion-list>
+      @for (item of [1, 2, 3]; track item) {
+        <ion-card class="skeleton-card">
+          <ion-card-content>
+            <ion-skeleton-text animated style="width: 40%; height: 14px"></ion-skeleton-text>
+            <ion-skeleton-text animated style="width: 85%; height: 20px; margin-top: 8px"></ion-skeleton-text>
+            <ion-skeleton-text animated style="width: 65%; height: 14px; margin-top: 6px"></ion-skeleton-text>
+          </ion-card-content>
+        </ion-card>
+      }
+    </ion-list>
+  } @else if (filteredReports.length === 0) {
+    <div class="empty-state">
+      <ion-icon name="alert-circle-outline" color="medium"></ion-icon>
+      <h3>No se encontraron incidencias</h3>
+      <p>Prueba ajustando los filtros o registra un nuevo reporte en terreno.</p>
+      <div class="empty-actions">
+        <ion-button fill="outline" (click)="clearFilters()">Limpiar filtros</ion-button>
+        <ion-button color="primary" (click)="goToNew()">Crear primer reporte</ion-button>
+      </div>
+    </div>
+  } @else {
+    <ion-list lines="none">
+      @for (report of filteredReports; track report.id) {
+        <app-report-card [report]="report" (selected)="openDetail($event)"></app-report-card>
+      }
+    </ion-list>
+
+    <ion-infinite-scroll
+      [disabled]="!hasMorePages"
+      threshold="100px"
+      (ionInfinite)="loadMore($event)"
+    >
+      <ion-infinite-scroll-content loadingText="Cargando más incidencias..."></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  }
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="secondary" (click)="goToNew()" aria-label="Nuevo reporte">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

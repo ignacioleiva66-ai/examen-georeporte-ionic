@@ -1,0 +1,157 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Nuevo Reporte</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <app-network-banner></app-network-banner>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="section-title">1. Datos de la Incidencia</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-input
+            label="Título del reporte *"
+            labelPlacement="stacked"
+            placeholder="Ej: Bache profundo en pista derecha"
+            formControlName="title"
+          ></ion-input>
+        </ion-item>
+        @if (form.controls.title.touched && form.controls.title.invalid) {
+          <ion-note color="danger" class="field-error">
+            Ingresa un título descriptivo (mínimo 5 caracteres).
+          </ion-note>
+        }
+
+        <ion-item>
+          <ion-select label="Categoría *" labelPlacement="stacked" formControlName="category">
+            @for (cat of categories; track cat) {
+              <ion-select-option [value]="cat">{{ cat }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-select label="Prioridad *" labelPlacement="stacked" formControlName="priority">
+            @for (prio of priorities; track prio) {
+              <ion-select-option [value]="prio">{{ prio }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-textarea
+            label="Descripción en terreno *"
+            labelPlacement="stacked"
+            rows="3"
+            placeholder="Detalla referencias, riesgo peatonal o vehicular..."
+            formControlName="description"
+          ></ion-textarea>
+        </ion-item>
+        @if (form.controls.description.touched && form.controls.description.invalid) {
+          <ion-note color="danger" class="field-error">
+            La descripción debe tener al menos 10 caracteres.
+          </ion-note>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="section-title">2. Evidencia Fotográfica (Cámara)</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-grid class="ion-no-padding">
+          <ion-row>
+            <ion-col size="6" class="ion-padding-end">
+              <ion-button expand="block" fill="outline" (click)="takePhoto('camera')">
+                <ion-icon slot="start" name="camera-outline"></ion-icon>
+                Cámara
+              </ion-button>
+            </ion-col>
+            <ion-col size="6">
+              <ion-button expand="block" fill="outline" color="secondary" (click)="takePhoto('gallery')">
+                <ion-icon slot="start" name="images-outline"></ion-icon>
+                Galería
+              </ion-button>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        @if (photoDataUrl) {
+          <div class="photo-preview">
+            <img [src]="photoDataUrl" alt="Vista previa de incidencia" />
+            <ion-button fill="clear" color="danger" size="small" (click)="removePhoto()">
+              <ion-icon slot="start" name="trash-outline"></ion-icon>
+              Quitar fotografía
+            </ion-button>
+          </div>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="section-title">3. Ubicación GPS y Enriquecimiento</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-button expand="block" fill="outline" (click)="captureGps()" [disabled]="capturingGps">
+          @if (capturingGps) {
+            <ion-spinner slot="start" name="crescent"></ion-spinner>
+            Obteniendo GPS y clima...
+          } @else {
+            <ion-icon slot="start" name="locate-outline"></ion-icon>
+            Actualizar Coordenadas GPS
+          }
+        </ion-button>
+
+        @if (locationData) {
+          <div class="gps-summary">
+            <ion-chip color="primary">
+              <ion-icon name="locate-outline"></ion-icon>
+              <ion-label>
+                {{ locationData.lat }}, {{ locationData.lng }} (±{{ locationData.accuracy }} m)
+              </ion-label>
+            </ion-chip>
+            @if (locationData.address) {
+              <p class="gps-line">
+                <strong>Dirección:</strong> {{ locationData.address }} ({{ locationData.commune }})
+              </p>
+            }
+            @if (locationData.weatherTemp !== undefined) {
+              <p class="gps-line">
+                <ion-icon name="partly-sunny-outline" color="tertiary"></ion-icon>
+                <strong>Clima:</strong> {{ locationData.weatherTemp }} °C — {{ locationData.weatherDescription }}
+              </p>
+            }
+          </div>
+        }
+      </ion-card-content>
+    </ion-card>
+
+    <div class="submit-wrap">
+      <ion-button
+        type="submit"
+        expand="block"
+        size="large"
+        color="primary"
+        [disabled]="form.invalid || saving"
+      >
+        @if (saving) {
+          <ion-spinner slot="start" name="dots"></ion-spinner>
+          Guardando reporte...
+        } @else {
+          <ion-icon slot="start" name="checkmark-circle-outline"></ion-icon>
+          Registrar Incidencia
+        }
+      </ion-button>
+    </div>
+  </form>
+</ion-content>

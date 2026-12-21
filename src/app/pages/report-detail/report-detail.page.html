@@ -1,0 +1,91 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/reportes"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Incidencia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (report) {
+    <ion-card>
+      @if (report.photoDataUrl) {
+        <img [src]="report.photoDataUrl" [alt]="report.title" class="detail-photo" />
+      }
+      <ion-card-header>
+        <div class="badge-row">
+          <ion-badge [color]="statusColor(report.status)">{{ report.status }}</ion-badge>
+          <ion-chip [color]="report.syncState === 'synced' ? 'success' : 'warning'">
+            <ion-icon
+              [name]="report.syncState === 'synced' ? 'cloud-done-outline' : 'cloud-upload-outline'"
+            ></ion-icon>
+            <ion-label>{{ report.syncState === 'synced' ? 'Sincronizado' : 'Pendiente' }}</ion-label>
+          </ion-chip>
+        </div>
+        <ion-card-title>{{ report.title }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="desc-text">{{ report.description }}</p>
+
+        <div class="meta-grid">
+          <div><strong>Categoría:</strong> {{ report.category }}</div>
+          <div><strong>Prioridad:</strong> {{ report.priority }}</div>
+          @if (report.location) {
+            <div>
+              <ion-icon name="location-outline" color="primary"></ion-icon>
+              {{ report.location.address || (report.location.lat + ', ' + report.location.lng) }}
+              @if (report.location.commune) {
+                ({{ report.location.commune }})
+              }
+            </div>
+            @if (report.location.weatherTemp !== undefined) {
+              <div>
+                <ion-icon name="partly-sunny-outline" color="tertiary"></ion-icon>
+                {{ report.location.weatherTemp }} °C • {{ report.location.weatherDescription }}
+              </div>
+            }
+          }
+          <div class="muted-meta">
+            <ion-icon name="time-outline"></ion-icon>
+            Actualizado: {{ report.updatedAt | date:'short' }}
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="section-title">Gestión de Estado</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item>
+          <ion-select
+            label="Cambiar estado"
+            labelPlacement="stacked"
+            [value]="report.status"
+            (ionChange)="changeStatus($event.detail.value)"
+          >
+            @for (st of statuses; track st) {
+              <ion-select-option [value]="st">{{ st }}</ion-select-option>
+            }
+          </ion-select>
+        </ion-item>
+
+        <div class="delete-wrap">
+          <ion-button expand="block" color="danger" fill="outline" (click)="confirmDelete()">
+            <ion-icon slot="start" name="trash-outline"></ion-icon>
+            Eliminar Incidencia
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  } @else {
+    <ion-card>
+      <ion-card-content>
+        No se encontró el reporte solicitado.
+      </ion-card-content>
+    </ion-card>
+  }
+</ion-content>

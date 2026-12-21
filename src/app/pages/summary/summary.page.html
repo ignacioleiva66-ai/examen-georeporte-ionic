@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Resumen y Telemetría</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <app-network-banner></app-network-banner>
+
+  @if (stats$ | async; as stats) {
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <ion-card class="kpi-card">
+            <ion-card-content>
+              <div class="kpi-num">{{ stats.total }}</div>
+              <div class="kpi-label">Total Reportes</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card class="kpi-card">
+            <ion-card-content>
+              <div class="kpi-num warn">{{ stats.pending }}</div>
+              <div class="kpi-label">Pendientes</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col size="6">
+          <ion-card class="kpi-card">
+            <ion-card-content>
+              <div class="kpi-num review">{{ stats.inReview }}</div>
+              <div class="kpi-label">En Revisión</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+        <ion-col size="6">
+          <ion-card class="kpi-card">
+            <ion-card-content>
+              <div class="kpi-num ok">{{ stats.resolved }}</div>
+              <div class="kpi-label">Resueltos</div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    @if (stats.queued > 0) {
+      <div class="sync-box">
+        <ion-button expand="block" color="warning" (click)="syncNow()">
+          Sincronizar {{ stats.queued }} reporte(s) en cola
+        </ion-button>
+      </div>
+    }
+  }
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title class="section-title">Telemetría HTTP (Interceptor)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content class="ion-no-padding">
+      <ion-list>
+        @for (metric of (telemetry.metrics$ | async); track metric.id) {
+          <ion-item>
+            <ion-label>
+              <h3>{{ metric.method }} • {{ metric.durationMs }} ms</h3>
+              <p class="url-text">{{ metric.url }}</p>
+            </ion-label>
+            <ion-badge slot="end" [color]="metric.status === 200 || metric.status === 201 ? 'success' : 'warning'">
+              {{ metric.status }}
+            </ion-badge>
+          </ion-item>
+        } @empty {
+          <ion-item>
+            <ion-label class="muted-meta">Sin solicitudes HTTP registradas aún.</ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

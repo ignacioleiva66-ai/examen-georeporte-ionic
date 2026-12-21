@@ -1,0 +1,39 @@
+.kpi-card {
+  margin: 4px;
+  text-align: center;
+}
+
+.kpi-num {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--ion-color-primary);
+}
+
+.kpi-num.warn {
+  color: var(--ion-color-warning);
+}
+
+.kpi-num.review {
+  color: var(--ion-color-tertiary);
+}
+
+.kpi-num.ok {
+  color: var(--ion-color-success);
+}
+
+.kpi-label {
+  font-size: 0.82rem;
+  color: var(--ion-color-medium);
+  font-weight: 600;
+}
+
+.sync-box {
+  padding: 4px 16px 8px;
+}
+
+.url-text {
+  font-size: 0.74rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
