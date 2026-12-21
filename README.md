@@ -1,6 +1,15 @@
 # GeoReporte — Aplicación Móvil Híbrida (Ionic + Angular + Capacitor)
 
-Aplicación móvil híbrida para el registro, consulta, filtrado y gestión de incidencias urbanas en terreno (*baches en calzada, luminarias apagadas, microbasurales, señalética dañada y fugas de agua*), desarrollada para el **Examen Final (Unidad de Cierre) — Desarrollo de Aplicaciones Móviles (IF206IINF)** del Instituto Profesional San Sebastián.
+Aplicación móvil híbrida para el registro, consulta, filtrado y gestión de incidencias urbanas en terreno (*baches en calzada, luminarias apagadas, microbasurales, señalética dañada y fugas de agua*), desarrollada para el **Examen Final (Unidad de Cierre) — Desarrollo de Aplicaciones Móviles (IF206IINF)** del **Instituto Profesional San Sebastián**.
+
+## Datos Académicos
+- **Asignatura:** Desarrollo de Aplicaciones Móviles (`IF206IINF` • 6° Trimestre)
+- **Profesor:** Vicente Alfonso Zapata Concha
+- **Grupo:** Spring
+- **Integrantes:**
+  - Ignacio Nicolás Leiva C.
+  - Daniel Barrera L.
+  - Matías Ramírez P.
 
 ## Arquitectura y Stack Tecnológico
 - **Framework Híbrido:** Ionic 8 + Angular 20 (Standalone Components & Lazy Loading) + TypeScript
