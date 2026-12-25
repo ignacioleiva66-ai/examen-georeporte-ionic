@@ -19,6 +19,7 @@ Aplicación móvil híbrida para el **registro, consulta, filtrado, geolocalizac
 | **Grupo** | Spring |
 | **Integrantes** | Ignacio Nicolás Leiva C., Daniel Barrera L., Matías Ramírez P. |
 | **Repositorio** | [https://github.com/ignacioleiva66-ai/examen-georeporte-ionic](https://github.com/ignacioleiva66-ai/examen-georeporte-ionic) |
+| **Presentación en Vídeo** | [Ver presentación oral en OneDrive / SharePoint](https://ipciisa-my.sharepoint.com/:v:/r/personal/ignacio_leiva_cordero_estudiante_ipss_cl/_layouts/15/stream.aspx?id=%2Fpersonal%2Fignacio_leiva_cordero_estudiante_ipss_cl%2FDocuments%2Fexamen%20transversal%20desarrollo%20de%20aplicaciones%20mobiles.mp4&share=cQoFk0x2v5_dSps7j4sVVSpMEgUDNtFwRcqBZ3Q7pLUERuShOw&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0) |
 
 ---
 
